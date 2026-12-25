@@ -58,11 +58,15 @@ const getToken = async ({code}) => {
 	const token = await client.getTokenAsync(code);
 	return token;
 };
-const authenticate = async () => {	
+const authenticate = async ({state}) => {
+	if (!state) {
+		throw new Error('an OAuth state value is required');
+	}
 	const client = await getClient();
 	const oauthUrl = client.generateAuthUrl({
 		access_type: 'offline',
-		scope: ['https://www.googleapis.com/auth/calendar']
+		scope: ['https://www.googleapis.com/auth/calendar.events'],
+		state
 	});
 	return oauthUrl;
 };
