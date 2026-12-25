@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "start": "node ./bin/www",
-    "console": "node bin/console.js"
+    "console": "node bin/console.js",
+    "test": "NODE_ENV=test mocha"
   },
   "dependencies": {
     "aws-sdk": "2.175.0",
@@ -35,6 +36,7 @@
   "devDependencies": {
     "eslint": "3.19.0",
     "eslint-plugin-react": "6.10.3",
+    "mocha": "5.2.0",
     "repl": "^0.1.3",
     "repl-promised": "^0.1.0"
   }
